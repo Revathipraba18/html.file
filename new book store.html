@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Book Store</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    text-align: center;
+}
+
+/* Pages */
+.page{
+    display: none;
+    margin-top: 40px;
+}
+
+.active{
+    display: block;
+}
+
+/* Inputs */
+input{
+    width: 260px;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+button{
+    padding: 10px 20px;
+    background: #4B0082;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 5px;
+}
+
+button:hover{
+    background: #5acd8e;
+}
+
+/* Book result card */
+.card{
+    background: white;
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.price{
+    font-size: 20px;
+    color: green;
+    font-weight: bold;
+}
+</style>
+
+<script>
+function showPage(id){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("search").classList.remove("active");
+    document.getElementById("purchase").classList.remove("active");
+    document.getElementById(id).classList.add("active");
+}
+
+function login(){
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if(user=="bookstore" && pass=="12345"){
+        alert("Login Successful");
+        showPage("search");
+    } else {
+        alert("Invalid Login");
+    }
+    return false;
+}
+
+function searchBook(){
+    var book = document.getElementById("book").value.toLowerCase();
+    var result = document.getElementById("result");
+
+    if(book=="micro"){
+        result.innerHTML=`
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0">
+            <h3>Microbiology</h3>
+            <p class="price">₹620</p>
+        </div>`;
+    }
+
+    else if(book=="cells"){
+        result.innerHTML=`
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+            <h3>Cell Biology</h3>
+            <p class="price">₹225</p>
+        </div>`;
+    }
+
+    else if(book=="biochem"){
+        result.innerHTML=`
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d">
+            <h3>Biochemistry</h3>
+            <p class="price">₹430</p>
+        </div>`;
+    }
+
+    else if(book=="bioinform"){
+        result.innerHTML=`
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72">
+            <h3>Bioinformatics</h3>
+            <p class="price">₹535</p>
+        </div>`;
+    }
+
+    else{
+        result.innerHTML="<p>📕 Book Not Found</p>";
+    }
+}
+
+function buyBook(){
+    var name = document.getElementById("name").value;
+    if(name==""){
+        alert("Enter your name");
+    } else {
+        alert("Purchase Successful! 🎉");
+    }
+}
+</script>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page active">
+<h1>📚 Online Book Store</h1>
+
+<form onsubmit="return login();">
+<input type="text" id="username" placeholder="Username"><br>
+<input type="password" id="password" placeholder="Password"><br>
+<button>Login</button>
+</form>
+</div>
+
+<!-- SEARCH PAGE -->
+<div id="search" class="page">
+<h1>🔎 Search Book</h1>
+<input type="text" id="book" placeholder="Search (micro, cells, biochem, bioinform)">
+<br>
+<button onclick="searchBook()">Search</button>
+
+<div id="result"></div>
+
+<button onclick="showPage('purchase')">Next ➜</button>
+</div>
+
+<!-- PURCHASE PAGE -->
+<div id="purchase" class="page">
+<h1>🛒 Purchase Book</h1>
+
+<input type="text" id="name" placeholder="Your Name"><br>
+<input type="text" placeholder="Address"><br>
+<input type="text" placeholder="Phone"><br>
+
+<button onclick="buyBook()">Buy Now 💳</button>
+<br><br>
+<button onclick="showPage('search')">⬅ Back</button>
+</div>
+
+</body>
+</html>
